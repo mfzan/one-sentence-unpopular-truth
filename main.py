@@ -43,8 +43,10 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     text = SENTENCE
 
-    # Refuse to emit anything outside the gate before writing.
-    if not MIN_CHARS <= len(text) <= MAX_CHARS:
+    # Refuse to emit anything outside the gate before writing. The file
+    # holds the sentence plus one trailing newline, so the newline counts
+    # toward the 200-character window too.
+    if not MIN_CHARS <= len(text) + 1 <= MAX_CHARS:
         print(
             "entry is %d characters, outside the 1-200 window" % len(text),
             file=sys.stderr,
